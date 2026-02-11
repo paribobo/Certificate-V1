@@ -17,7 +17,6 @@ export const CertificateForm: React.FC<Props> = ({ onSubmit, profile }) => {
   const [mobilePhone, setMobilePhone] = useState(profile?.mobilePhone || '');
   const [targetCountry, setTargetCountry] = useState('');
 
-  // Update form if profile changes
   useEffect(() => {
     if (profile) {
       if (!fullName) setFullName(profile.fullName);
@@ -117,10 +116,8 @@ export const CertificateForm: React.FC<Props> = ({ onSubmit, profile }) => {
       mobilePhone,
       targetCountry: isVisaSelected ? targetCountry : undefined
     });
-    // Don't reset everything if user has profile, just clear specific request fields
     setSelectedTypes([]);
     setTargetCountry('');
-    // Optionally keep other fields if from profile
   };
 
   const renderSection = (title: string, groupName: string, accentColor: string, icon: React.ReactNode, cols: string = "grid-cols-1") => {
@@ -233,11 +230,10 @@ export const CertificateForm: React.FC<Props> = ({ onSubmit, profile }) => {
           <div className="mb-10">
             <label className="flex items-center gap-2 text-sm font-bold text-slate-700 mb-6 ml-1">
               <svg className="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" /></svg>
-              รายการที่ต้องการขอ แบ่งตามหน่วยงาน
+              รายการ ส่ง รับ คำขอ แบ่งตามหน่วยงาน
             </label>
             
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-              {/* Left Column: International Affairs */}
               <div className="space-y-4">
                 <div className="p-4 bg-purple-50 border border-purple-100 rounded-2xl mb-2">
                    <h4 className="text-purple-700 font-black text-sm flex items-center gap-2">
@@ -250,7 +246,6 @@ export const CertificateForm: React.FC<Props> = ({ onSubmit, profile }) => {
                 ))}
               </div>
 
-              {/* Right Column: Human Resources - NEW NAME */}
               <div className="space-y-4">
                 <div className="p-4 bg-blue-50 border border-blue-100 rounded-2xl mb-2">
                    <h4 className="text-blue-700 font-black text-sm flex items-center gap-2">
@@ -316,7 +311,7 @@ export const CertificateForm: React.FC<Props> = ({ onSubmit, profile }) => {
           >
             <div className="absolute inset-0 bg-gradient-to-r from-emerald-600 to-teal-600 opacity-0 group-hover:opacity-100 transition-opacity"></div>
             <div className="relative flex items-center justify-center gap-4">
-              <span>ยืนยันข้อมูลและส่งคำขอเข้าระบบ</span>
+              <span>ยืนยันข้อมูลและ ส่ง รับ คำขอเข้าระบบ</span>
               <svg className="w-7 h-7 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M13 5l7 7m0 0l-7 7m7-7H3" /></svg>
             </div>
           </button>

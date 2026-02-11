@@ -31,9 +31,6 @@ const App: React.FC = () => {
   
   const pollTimerRef = useRef<number | null>(null);
 
-  /**
-   * ฟังก์ชันสื่อสารกับ Google Sheets API ผ่าน Web App URL
-   */
   const callApi = useCallback(async (action: string, data?: any): Promise<any> => {
     if (typeof (window as any).google !== 'undefined' && (window as any).google.script) {
       return new Promise((resolve, reject) => {
@@ -242,7 +239,7 @@ const App: React.FC = () => {
 
           <div className="flex items-center bg-slate-100/80 p-1 md:p-1.5 rounded-full border border-slate-200/50 shadow-inner overflow-x-auto hide-scrollbar">
             <button onClick={() => navigateTo('dashboard')} className={`whitespace-nowrap px-4 md:px-7 py-2 md:py-3.5 text-[11px] md:text-[15px] font-black rounded-full transition-all duration-300 ${currentView === 'dashboard' ? 'bg-white text-slate-900 shadow-md' : 'text-slate-500 hover:text-slate-800'}`}>หน้าหลัก</button>
-            <button onClick={() => navigateTo('form')} className={`whitespace-nowrap px-4 md:px-7 py-2 md:py-3.5 text-[11px] md:text-[15px] font-black rounded-full transition-all duration-300 ${currentView === 'form' ? 'bg-indigo-600 text-white shadow-lg' : 'text-slate-500 hover:bg-white'}`}>ยื่นคำขอ</button>
+            <button onClick={() => navigateTo('form')} className={`whitespace-nowrap px-4 md:px-7 py-2 md:py-3.5 text-[11px] md:text-[15px] font-black rounded-full transition-all duration-300 ${currentView === 'form' ? 'bg-indigo-600 text-white shadow-lg' : 'text-slate-500 hover:bg-white'}`}>ส่ง รับ คำขอ</button>
             <button onClick={() => navigateTo('track')} className={`whitespace-nowrap px-4 md:px-7 py-2 md:py-3.5 text-[11px] md:text-[15px] font-black rounded-full transition-all duration-300 ${currentView === 'track' ? 'bg-blue-600 text-white shadow-lg' : 'text-slate-500 hover:bg-white'}`}>ติดตามสถานะ</button>
           </div>
 
@@ -268,11 +265,11 @@ const App: React.FC = () => {
              <div className="animate-fade-in py-10 md:py-20 text-center max-w-5xl mx-auto space-y-12">
                 <div className="space-y-6">
                    <h2 className="text-5xl md:text-8xl font-black text-slate-950 tracking-tighter leading-none uppercase">
-                     ระบบขอหนังสือรับรอง<br/>
+                     ระบบส่ง รับ คำขอหนังสือรับรอง<br/>
                      <span className="text-indigo-600 italic font-serif lowercase tracking-normal">Online Portal</span>
                    </h2>
                    <p className="text-base md:text-xl text-slate-500 font-medium px-4 leading-relaxed max-w-3xl mx-auto">
-                     อำนวยความสะดวกบุคลากร คณะแพทยศาสตร์ มหาวิทยาลัยนเรศวร ในการยื่นขอหนังสือรับรองเงินเดือน ปฏิบัติงาน บัตรพนักงาน และขอวีซ่า พร้อมระบบติดตามสถานะแบบ Real-time
+                     อำนวยความสะดวกบุคลากร คณะแพทยศาสตร์ มหาวิทยาลัยนเรศวร ในการ ส่ง รับ คำขอหนังสือรับรองเงินเดือน ปฏิบัติงาน บัตรพนักงาน และขอวีซ่า พร้อมระบบติดตามสถานะแบบ Real-time
                    </p>
                 </div>
                 
@@ -285,10 +282,10 @@ const App: React.FC = () => {
                       <div className="relative z-10 space-y-6">
                         <div className="w-16 h-16 bg-indigo-600 text-white rounded-2xl flex items-center justify-center text-3xl shadow-lg shadow-indigo-200">📝</div>
                         <div>
-                           <h3 className="text-3xl font-black text-slate-900 tracking-tighter uppercase">ยื่นคำขอใหม่</h3>
-                           <p className="text-slate-400 font-bold text-sm mt-2 uppercase tracking-widest">New Certificate Request</p>
+                           <h3 className="text-3xl font-black text-slate-900 tracking-tighter uppercase">ส่ง รับ คำขอใหม่</h3>
+                           <p className="text-slate-400 font-bold text-sm mt-2 uppercase tracking-widest">Send/Receive Request</p>
                         </div>
-                        <p className="text-slate-500 font-medium">เริ่มต้นกรอกรายละเอียดข้อมูลส่วนตัวและเลือกประเภทเอกสารที่ต้องการขอผ่านระบบออนไลน์</p>
+                        <p className="text-slate-500 font-medium">เริ่มต้นกรอกรายละเอียดข้อมูลส่วนตัวและเลือกประเภทเอกสารที่ต้องการ ส่ง รับ คำขอผ่านระบบออนไลน์</p>
                         <div className="pt-4 flex items-center gap-2 text-indigo-600 font-black text-sm uppercase tracking-widest group-hover:gap-4 transition-all">
                            ไปที่แบบฟอร์ม <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M13 5l7 7m0 0l-7 7m7-7H3" /></svg>
                         </div>
@@ -306,7 +303,7 @@ const App: React.FC = () => {
                            <h3 className="text-3xl font-black text-slate-900 tracking-tighter uppercase">ติดตามสถานะ</h3>
                            <p className="text-slate-400 font-bold text-sm mt-2 uppercase tracking-widest">Tracking Status</p>
                         </div>
-                        <p className="text-slate-500 font-medium">ตรวจสอบความคืบหน้าของเอกสารที่เคยยื่นขอไว้ได้ง่ายๆ เพียงกรอกชื่อหรือเลข ID คำขอ</p>
+                        <p className="text-slate-500 font-medium">ตรวจสอบความคืบหน้าของเอกสารที่เคย ส่ง รับ คำขอไว้ได้ง่ายๆ เพียงกรอกชื่อหรือเลข ID คำขอ</p>
                         <div className="pt-4 flex items-center gap-2 text-blue-600 font-black text-sm uppercase tracking-widest group-hover:gap-4 transition-all">
                            ตรวจสอบสถานะ <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M13 5l7 7m0 0l-7 7m7-7H3" /></svg>
                         </div>
@@ -376,27 +373,91 @@ const App: React.FC = () => {
 
       <footer className="no-print py-12 px-8 bg-slate-100/50 border-t border-slate-200 text-center">
          <div className="max-w-4xl mx-auto space-y-4">
-            <p className="text-[12px] font-black text-slate-400 uppercase tracking-[0.5em]">MEDNU Certificate Registration Portal</p>
+            <p className="text-[12px] font-black text-slate-400 uppercase tracking-[0.5em]">MEDNU Certificate Portal</p>
             <p className="text-[10px] font-medium text-slate-400">งานทรัพยากรบุคคล คณะแพทยศาสตร์ มหาวิทยาลัยนเรศวร<br/>ระบบลงทะเบียนออนไลน์เพื่อประสิทธิภาพสูงสุดของบุคลากร</p>
          </div>
       </footer>
 
       {isLoginModalOpen && (
-        <div className="fixed inset-0 z-[1000] flex items-center justify-center p-6 animate-fade-in">
-          <div className="absolute inset-0 bg-slate-950/40 backdrop-blur-xl" onClick={() => setIsLoginModalOpen(false)}></div>
-          <form onSubmit={handleLoginSubmit} className="relative bg-white w-full max-w-md rounded-[3rem] shadow-2xl p-12 border border-white">
-            <div className="text-center mb-10">
-               <div className="w-20 h-20 bg-slate-900 text-white rounded-3xl flex items-center justify-center text-3xl font-black mx-auto mb-6">NU</div>
-               <h3 className="text-2xl font-black text-slate-900 tracking-tighter uppercase">เจ้าหน้าที่เข้าสู่ระบบ</h3>
-               <p className="text-slate-400 text-[10px] font-bold uppercase tracking-widest mt-2">Officer Authentication</p>
-            </div>
-            <div className="space-y-4">
-              <input type="text" placeholder="ชื่อผู้ใช้งาน" value={loginForm.username} onChange={(e) => setLoginForm({...loginForm, username: e.target.value})} className="w-full px-6 py-4.5 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-4 focus:ring-indigo-50 font-bold text-slate-800 transition-all" />
-              <input type="password" placeholder="รหัสผ่าน" value={loginForm.password} onChange={(e) => setLoginForm({...loginForm, password: e.target.value})} className="w-full px-6 py-4.5 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-4 focus:ring-indigo-50 font-bold text-slate-800 transition-all" />
-              {loginError && <p className="text-red-500 text-[10px] font-black uppercase text-center tracking-widest">Credential ไม่ถูกต้องค่ะ</p>}
-              <button type="submit" className="w-full py-5 bg-slate-950 text-white rounded-2xl font-black hover:bg-indigo-600 transition-all shadow-xl mt-6 uppercase tracking-widest">เข้าสู่ระบบ</button>
-            </div>
-          </form>
+        <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4 md:p-6 animate-fade-in overflow-y-auto">
+          <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-2xl" onClick={() => setIsLoginModalOpen(false)}></div>
+          
+          <div className="relative w-full max-w-[480px] group">
+            {/* Decorative Glow */}
+            <div className="absolute -inset-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-[3.5rem] blur opacity-20 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
+            
+            <form onSubmit={handleLoginSubmit} className="relative bg-white/95 rounded-[3.5rem] shadow-2xl p-8 md:p-14 border border-white/50 backdrop-blur-md">
+              <div className="text-center mb-10">
+                 <div className="relative inline-block mb-6">
+                    <div className="w-24 h-24 bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-[2rem] flex items-center justify-center text-3xl font-black shadow-2xl transform transition-transform group-hover:scale-110">
+                      NU
+                    </div>
+                    <div className="absolute -bottom-2 -right-2 w-10 h-10 bg-indigo-600 rounded-full border-4 border-white flex items-center justify-center text-white shadow-lg">
+                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                    </div>
+                 </div>
+                 <h3 className="text-3xl font-black text-slate-900 tracking-tighter uppercase leading-tight">เจ้าหน้าที่เข้าสู่ระบบ</h3>
+                 <p className="text-indigo-600 text-[11px] font-black uppercase tracking-[0.2em] mt-3 bg-indigo-50 inline-block px-4 py-1 rounded-full">Officer Authentication</p>
+              </div>
+
+              <div className="space-y-5">
+                <div className="relative">
+                  <div className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400">
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                  </div>
+                  <input 
+                    type="text" 
+                    placeholder="Username" 
+                    value={loginForm.username} 
+                    onChange={(e) => setLoginForm({...loginForm, username: e.target.value})} 
+                    className="w-full pl-16 pr-8 py-5 bg-slate-100/50 border border-slate-200 rounded-2xl outline-none focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 focus:bg-white font-bold text-slate-800 transition-all placeholder:text-slate-400 placeholder:font-normal" 
+                  />
+                </div>
+
+                <div className="relative">
+                  <div className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400">
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                  </div>
+                  <input 
+                    type="password" 
+                    placeholder="Password" 
+                    value={loginForm.password} 
+                    onChange={(e) => setLoginForm({...loginForm, password: e.target.value})} 
+                    className="w-full pl-16 pr-8 py-5 bg-slate-100/50 border border-slate-200 rounded-2xl outline-none focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 focus:bg-white font-bold text-slate-800 transition-all placeholder:text-slate-400 placeholder:font-normal" 
+                  />
+                </div>
+
+                {loginError && (
+                  <div className="flex items-center gap-2 px-4 py-3 bg-red-50 text-red-600 rounded-xl border border-red-100 animate-bounce">
+                    <svg className="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" /></svg>
+                    <p className="text-[11px] font-black uppercase tracking-wider">Credential ไม่ถูกต้องค่ะ</p>
+                  </div>
+                )}
+
+                <button 
+                  type="submit" 
+                  className="w-full relative py-6 mt-4 overflow-hidden group/btn bg-gradient-to-br from-slate-900 to-indigo-900 text-white rounded-[1.5rem] font-black text-lg transition-all shadow-xl hover:shadow-indigo-500/20 active:scale-95 uppercase tracking-widest"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-r from-indigo-600 to-violet-600 opacity-0 group-hover/btn:opacity-100 transition-opacity duration-500"></div>
+                  <span className="relative z-10 flex items-center justify-center gap-3">
+                    เข้าสู่ระบบ
+                    <svg className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M13 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                  </span>
+                </button>
+              </div>
+
+              <div className="mt-10 text-center">
+                 <button 
+                   type="button" 
+                   onClick={() => setIsLoginModalOpen(false)} 
+                   className="text-[11px] font-black text-slate-400 hover:text-indigo-600 uppercase tracking-widest transition-colors flex items-center justify-center gap-2 mx-auto"
+                 >
+                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M15 19l-7-7 7-7" /></svg>
+                   กลับไปหน้าผู้ใช้บริการ
+                 </button>
+              </div>
+            </form>
+          </div>
         </div>
       )}
 
